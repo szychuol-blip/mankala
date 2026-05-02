@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (localStorage.getItem("mankalaTheme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      } catch (_) {}
+    </script>
+    <title>Mankala MVP</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="topbar-row">
+          <div class="brand">
+            <h1>Mankala</h1>
+          </div>
+          <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to light theme" title="Switch to light theme">
+            <svg class="theme-icon theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="theme-icon theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path fill="currentColor" d="M21 14.542A9.001 9.001 0 0 1 9 3c0-.88.127-1.731.362-2.536C5.943 4.069 4 7.22 4 11a9 9 0 0 0 14.638 7.536A7.956 7.956 0 0 1 21 14.542z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section id="onlinePanel" class="panel hidden">
+        <div id="pvpControls" class="pvp-controls">
+          <button id="createGameBtn" class="btn">Create async game</button>
+          <div class="join-row">
+            <input id="joinGameInput" type="text" placeholder="Game code" />
+            <button id="joinGameBtn" class="btn">Join game</button>
+          </div>
+          <p id="gameCodeLabel" class="meta"></p>
+        </div>
+      </section>
+
+      <section class="panel status-wrap">
+        <p id="statusText" class="status">Loading...</p>
+      </section>
+
+      <section class="board-wrap">
+        <div id="board" class="board" aria-label="Mankala board"></div>
+      </section>
+    </main>
+
+    <dialog id="newGameModal" class="game-dialog" aria-labelledby="newGameModalTitle">
+      <div class="dialog-surface">
+        <h2 id="newGameModalTitle" class="dialog-title">New game</h2>
+        <p class="dialog-hint">Choose mode and difficulty, then start.</p>
+        <label class="field modal-field">
+          <span>Mode</span>
+          <select id="modeSelect">
+            <option value="pvai">PvAI</option>
+            <option value="pvp_local">PvP (same device)</option>
+            <option value="pvp">PvP async (Firebase)</option>
+          </select>
+        </label>
+
+        <label class="field modal-field" id="difficultyField">
+          <span>AI difficulty</span>
+          <select id="difficultySelect">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+
+        <div class="dialog-actions">
+          <button type="button" id="newGameModalCancelBtn" class="btn">Cancel</button>
+          <button type="button" id="newGameStartBtn" class="btn btn-primary">Start game</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="resultModal" class="game-dialog" aria-labelledby="resultTitle">
+      <div class="dialog-surface">
+        <h2 id="resultTitle" class="dialog-title">Game finished</h2>
+        <p id="resultBody" class="dialog-body"></p>
+        <div class="dialog-actions">
+          <button type="button" id="resultCloseBtn" class="btn">Close</button>
+          <button type="button" id="resultNewGameBtn" class="btn btn-primary">New game</button>
+        </div>
+      </div>
+    </dialog>
+
+    <footer class="app-footer">
+      <button type="button" id="newGameBtn" class="btn btn-footer">New game</button>
+    </footer>
+
+    <script src="./src/firebase-config.js"></script>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

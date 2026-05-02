@@ -1,0 +1,15 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Local IDE (optional — remove these lines if you want to commit workspace settings)
+.vscode/
+.idea/
+
+# Local Firebase overrides (never commit real API keys publicly)
+**/firebase-config.local.js
+
+# Cursor / local workspace helper
+*.code-workspace
